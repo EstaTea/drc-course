@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 2 · DRC架构与部署模式 · SAP DRC学习营</title>
+<style>
+:root{--navy:#0B2D47;--dark:#1B3A6B;--primary:#005EB8;--mid:#1F70C1;--steel:#4A6FA5;--muted:#6B8CB8;--light:#A8C4E0;--pale:#D0E4F7;--bg:#EBF4FF;--white:#FFFFFF;--text:#0D1B2A;--text2:#2C3E50;--r:8px;--shadow:0 2px 12px rgba(0,94,184,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topnav{background:var(--dark);padding:0 32px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav .logo{color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.topnav .logo span{color:var(--light)}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav nav a{color:var(--light);text-decoration:none;padding:6px 12px;border-radius:4px;font-size:13px;transition:.15s}
+.topnav nav a:hover,.topnav nav a.active{background:var(--primary);color:#fff}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:252px;min-width:252px;background:var(--dark);padding:20px 0;overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
+.sidebar .wk{color:var(--light);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 4px}
+.sidebar a{display:flex;align-items:center;gap:9px;color:var(--pale);text-decoration:none;padding:9px 18px;font-size:13px;border-left:3px solid transparent;transition:.15s}
+.sidebar a:hover{background:rgba(255,255,255,.07);border-left-color:var(--light)}
+.sidebar a.active{background:rgba(0,94,184,.28);border-left-color:var(--primary);color:#fff}
+.sidebar .dn{background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;min-width:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.sidebar .sep{height:1px;background:rgba(255,255,255,.08);margin:8px 14px}
+.main{flex:1;padding:32px 40px;max-width:920px}
+.hero{background:linear-gradient(135deg,#003087 0%,var(--dark) 55%,var(--primary) 100%);border-radius:var(--r);padding:36px 40px 28px;color:#fff;margin-bottom:28px;border-bottom:3px solid var(--primary)}
+.hero h1{font-size:24px;margin-bottom:8px;line-height:1.35}
+.hero .sub{color:var(--pale);font-size:13.5px;max-width:640px}
+.hero .meta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero .badge{background:rgba(255,255,255,.15);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--pale)}
+.bc{font-size:12px;color:var(--muted);margin-bottom:18px}
+.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--primary)}
+h2.sec{font-size:19px;color:var(--dark);border-left:4px solid var(--primary);padding-left:12px;margin:28px 0 14px}
+h3.sub{font-size:14.5px;color:var(--primary);margin:18px 0 8px;font-weight:700}
+p.b{font-size:14px;color:var(--text2);margin-bottom:11px;line-height:1.78}
+ul.b{font-size:14px;color:var(--text2);padding-left:20px;margin-bottom:12px;line-height:1.8}
+.box{border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:13.5px;line-height:1.72}
+.box.blue{background:var(--pale);border-left:4px solid var(--primary);color:var(--text)}
+.box.green{background:#d1fae5;border-left:4px solid #059669;color:#064e3b}
+.box.amber{background:#fef3c7;border-left:4px solid #d97706;color:#78350f}
+.box.red{background:#fee2e2;border-left:4px solid #dc2626;color:#7f1d1d}
+.steps{display:flex;gap:0;margin:18px 0;flex-wrap:wrap}
+.step{background:var(--pale);border-radius:var(--r);padding:13px 16px;font-size:13px;text-align:center;flex:1;min-width:110px;position:relative;margin-right:26px;color:var(--text)}
+.step:last-child{margin-right:0}
+.step::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:16px;font-weight:700}
+.step:last-child::after{display:none}
+.step strong{display:block;color:var(--primary);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 18px;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.st th{background:var(--dark);color:#fff;padding:10px 14px;text-align:left}
+table.st td{padding:9px 14px;border-bottom:1px solid var(--pale);color:var(--text2)}
+table.st tr:last-child td{border-bottom:none}
+table.st tr:hover td{background:var(--bg)}
+.quiz-wrap{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.quiz-wrap h3{font-size:15px;color:var(--dark);margin-bottom:14px}
+.qi{margin-bottom:18px}
+.qi .qt{font-size:14px;color:var(--text);margin-bottom:9px;font-weight:600}
+.qi label{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--text2);border:1.5px solid transparent;transition:.15s;margin-bottom:5px}
+.qi label:hover{background:var(--pale);border-color:var(--light)}
+.qi input[type=radio]{margin-top:2px;accent-color:var(--primary)}
+.qi label.correct{background:#d1fae5;border-color:#059669;color:#064e3b}
+.qi label.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.qi .explain{font-size:13px;color:var(--text2);background:var(--pale);border-radius:4px;padding:7px 11px;margin-top:5px;display:none}
+.qbtn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:14px;cursor:pointer;margin-top:4px;font-family:inherit;transition:.15s}
+.qbtn:hover{background:var(--dark)}
+.qres{font-weight:700;margin-top:10px;font-size:15px;color:var(--primary)}
+.day-nav{display:flex;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:1px solid var(--pale)}
+.day-nav a{background:var(--primary);color:#fff;text-decoration:none;padding:9px 20px;border-radius:6px;font-size:13px;transition:.15s}
+.day-nav a:hover{background:var(--dark)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.card{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--pale);cursor:pointer;text-decoration:none;transition:.15s;display:block}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,94,184,.18);border-top-color:var(--primary)}
+.card h3{font-size:13.5px;color:var(--dark);margin-bottom:5px}
+.card p{font-size:12px;color:var(--text2);line-height:1.5}
+.card .tag{display:inline-block;background:var(--pale);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:10px;margin-top:7px;font-weight:600}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.sidebar a{padding:5px 10px;border-left:none;font-size:12px}.main{padding:18px}}
+</style></head><body>
+<nav class="topnav">
+  <a class="logo" href="../index.html">SAP <span>DRC</span> 学习营</a>
+  <nav><a href="../index.html">课程首页</a><a href="../week1/day1.html" class="active">Week 1</a><a href="../week2/day8.html" >Week 2</a></nav>
+</nav>
+<div class="layout">
+<div class="sidebar"><div class="wk">第一周 · 理论学习</div><a href="day1.html" class=""><span class="dn">D1</span>什么是DRC？</a><a href="day2.html" class="active"><span class="dn">D2</span>DRC架构与部署模式</a><a href="day3.html" class=""><span class="dn">D3</span>电子文件合规（E-Document）</a><a href="day4.html" class=""><span class="dn">D4</span>法定报告合规（Statutory Reporting）</a><a href="day5.html" class=""><span class="dn">D5</span>泰国e-Tax Invoice合规</a><a href="day6.html" class=""><span class="dn">D6</span>德国XRechnung/ZUGFeRD合规</a><a href="day7.html" class=""><span class="dn">D7</span>DRC配置框架总览</a><div class="wk">第二周 · 案例模拟</div><div class="sep"></div><a href="../week2/day8.html" class=""><span class="dn">D8</span>案例介绍：华照集团</a><a href="../week2/day9.html" class=""><span class="dn">D9</span>泰国法人DRC配置实战</a><a href="../week2/day10.html" class=""><span class="dn">D10</span>德国法人DRC配置实战</a><a href="../week2/day11.html" class=""><span class="dn">D11</span>监控、错误处理与审计</a><a href="../week2/day12.html" class=""><span class="dn">D12</span>上线验收与项目总结</a></div>
+<div class="main">
+<div class="bc"><a href="../index.html">课程首页</a> / Week 1 · 理论学习 / Day 2</div>
+
+<div class="hero">
+  <h1>Day 2 · DRC架构与部署模式</h1>
+  <div class="sub">BPC与CI双层架构详解、BTP云版本、Country Version机制、佛照部署决策</div>
+  <div class="meta"><span class="badge">⏱ 约55分钟</span><span class="badge">📖 架构设计</span></div>
+</div>
+
+<h2 class="sec">2.1 DRC完整架构图解</h2>
+<p class="b">根据SAP官方材料，DRC的完整架构分为三层，从内到外：</p>
+<table class="st">
+  <tr><th>层次</th><th>位置</th><th>内容</th><th>技术实现</th></tr>
+  <tr><td>第1层（核心）</td><td>S/4HANA内部</td><td>Business Process Compliance（BPC）：Country Version + 法定格式 + 业务流程集成</td><td>S/4HANA标准Customizing，SPRO配置</td></tr>
+  <tr><td>第2层（集成）</td><td>SAP BTP</td><td>Compliance Integration（CI）：DRC Cloud Edition或iFlow预交付包</td><td>BTP租户 + SAP Integration Suite</td></tr>
+  <tr><td>第3层（外部）</td><td>税务机关/网络</td><td>发票验证、注册登记、外部交换网络（Peppol等）</td><td>各国税务API / EDI网络</td></tr>
+</table>
+
+<h2 class="sec">2.2 Business Process Compliance（BPC）详解</h2>
+<p class="b">BPC是DRC的"S/4HANA侧"，原生内嵌于业务流程，主要包含：</p>
+<ul class="b">
+  <li><strong>Country Version（国家版本）</strong>：SAP为每个国家预交付的合规配置包，包含该国的发票格式、报告模板、税务规则</li>
+  <li><strong>Legal Formats（法定格式）</strong>：XML、PDF/A-3、UBL、ZUGFeRD等各国要求的电子文件格式</li>
+  <li><strong>Preparation & Corrections（准备与更正）</strong>：发票提交前的数据准备工具、错误更正工作流</li>
+  <li><strong>Partner & Customer Extensions</strong>：允许SAP合作伙伴和客户扩展标准功能（如添加本地特殊字段）</li>
+</ul>
+
+<h2 class="sec">2.3 Compliance Integration（CI）两种选项</h2>
+<table class="st">
+  <tr><th>选项</th><th>名称</th><th>特点</th><th>适用场景</th></tr>
+  <tr><td>选项1</td><td>DRC Cloud Edition（BTP公有云服务）</td><td>SAP托管，客户无需管理BTP环境；最新版本自动推送；不依赖客户BTP租户</td><td>希望零维护、快速上线的客户</td></tr>
+  <tr><td>选项2</td><td>预交付iFlow包（SAP Integration Suite）</td><td>客户管理自己的BTP租户；可定制集成逻辑；与其他CPI集成场景共用BTP</td><td>已有BTP/CPI投入、需要定制集成的客户</td></tr>
+</table>
+<div class="box amber"><strong>注意：</strong>选项1和选项2对同一个国家<strong>不可混用</strong>（不可互换）。需要在项目初期明确每个国家用哪种选项，且在整个国家范围内保持一致。</div>
+<div class="box blue"><strong>佛照决策建议：</strong>佛照本次S/4HANA实施范围已包含CPI（SAP Integration Suite）。建议泰国和德国均采用<strong>选项2（预交付iFlow包）</strong>，与现有CPI集成架构复用同一BTP租户，降低总体运维复杂度。</div>
+
+<h2 class="sec">2.4 Country Version机制：DRC的核心差异化</h2>
+<p class="b">Country Version是DRC能"开箱即用"支持55+国家的关键机制：</p>
+<div class="steps">
+  <div class="step"><strong>SAP研发</strong>与各国税务机关合作，研究法规要求</div>
+  <div class="step"><strong>Country Version包</strong>包含：格式模板+字段映射+校验规则+提交流程</div>
+  <div class="step"><strong>客户激活</strong>在SPRO中激活目标国的Country Version</div>
+  <div class="step"><strong>Customizing</strong>按本公司情况配置细节参数（公司代码/税号等）</div>
+  <div class="step"><strong>法规更新</strong>SAP发布更新包，客户应用后无需二开</div>
+</div>
+<p class="b">Country Version的版本管理：SAP通常在法规生效前3-6个月发布对应的Country Version更新，确保客户有足够时间配置和测试。</p>
+
+<h2 class="sec">2.5 DRC的数据流：一张发票如何合规提交</h2>
+<div class="steps">
+  <div class="step"><strong>1. 业务触发</strong>SD出账单（VF01）或FI过账触发输出</div>
+  <div class="step"><strong>2. BPC生成</strong>Country Version将FI/SD数据转换为法定XML格式</div>
+  <div class="step"><strong>3. 数字签名</strong>泰国/德国要求数字签名，由CI/BTP处理</div>
+  <div class="step"><strong>4. CI提交</strong>通过iFlow或DRC Cloud Edition提交到税务机关API</div>
+  <div class="step"><strong>5. 机关响应</strong>税务机关返回验证结果（批准/拒绝+原因代码）</div>
+  <div class="step"><strong>6. 状态回写</strong>DRC Monitor中更新发票合规状态</div>
+</div>
+
+<h2 class="sec">2.6 DRC Monitor（合规监控中心）</h2>
+<p class="b">DRC Monitor是运营人员每天使用的核心工具，Fiori界面，可以：</p>
+<table class="st">
+  <tr><th>功能</th><th>操作</th><th>使用频率</th></tr>
+  <tr><td>查看所有电子文件的提交状态</td><td>按公司代码/日期/状态筛选</td><td>每日</td></tr>
+  <tr><td>处理提交错误</td><td>查看错误原因 → 更正数据 → 重新提交</td><td>按需</td></tr>
+  <tr><td>法定报告截止日期监控</td><td>查看各国报告的截止日期和完成状态</td><td>每月</td></tr>
+  <tr><td>审计日志查询</td><td>查看完整的提交历史和响应记录</td><td>审计时</td></tr>
+</table>
+<div class="quiz-wrap" id="q1d2"><h3>📝 知识测验</h3><div class="qi" data-answer="1"><div class="qt">Q1. DRC的Country Version机制最核心的价值是什么？</div><label><input type="radio" name="qq1d20" value="0">允许客户自定义任何格式</label><label><input type="radio" name="qq1d20" value="1">SAP预交付各国合规配置包，法规更新时客户只需Customizing，无需重新开发</label><label><input type="radio" name="qq1d20" value="2">提供多语言用户界面</label><label><input type="radio" name="qq1d20" value="3">允许在多个系统间共享合规数据</label><div class="explain">✅ 解析：Country Version是DRC的核心差异化：SAP与各国税务机关合作，预交付包含格式模板/字段映射/校验规则的配置包。法规更新时SAP发布新版Country Version，客户应用后无需ABAP二开。</div></div><div class="qi" data-answer="1"><div class="qt">Q2. DRC Cloud Edition（BTP公有云服务）和预交付iFlow包的最关键区别是什么？</div><label><input type="radio" name="qq1d21" value="0">Cloud Edition只支持电子发票，iFlow只支持法定报告</label><label><input type="radio" name="qq1d21" value="1">Cloud Edition由SAP托管，客户无需管理BTP；iFlow需要客户自己管理BTP租户</label><label><input type="radio" name="qq1d21" value="2">两者完全相同，只是命名不同</label><label><input type="radio" name="qq1d21" value="3">Cloud Edition支持更多国家</label><div class="explain">✅ 解析：选项1（Cloud Edition）：SAP托管，零维护，最新版自动推送。选项2（iFlow）：客户管理BTP租户，可定制，可与其他CPI集成复用。两者对同一国家不可混用。</div></div><div class="qi" data-answer="1"><div class="qt">Q3. 在DRC数据流中，"数字签名"这一步骤由哪个组件处理？</div><label><input type="radio" name="qq1d22" value="0">S/4HANA的BPC组件在SD出账时自动签名</label><label><input type="radio" name="qq1d22" value="1">CI（Compliance Integration）组件——通过BTP/iFlow处理数字签名</label><label><input type="radio" name="qq1d22" value="2">由客户的本地HSM服务器处理，与SAP无关</label><label><input type="radio" name="qq1d22" value="3">由税务机关提供签名服务</label><div class="explain">✅ 解析：数字签名是CI层（BTP/iFlow）的职责：从S/4HANA生成的XML发票，在提交到税务机关之前，由CI组件调用签名服务（可能是SAP提供或本地HSM）进行数字签名，确保文件不可篡改。</div></div><div class="qi" data-answer="2"><div class="qt">Q4. 佛照项目建议泰国和德国都采用"预交付iFlow包"方案，而不是DRC Cloud Edition，主要原因是？</div><label><input type="radio" name="qq1d23" value="0">Cloud Edition不支持泰国和德国</label><label><input type="radio" name="qq1d23" value="1">iFlow方案更便宜</label><label><input type="radio" name="qq1d23" value="2">佛照已有CPI（SAP Integration Suite）投入，复用同一BTP租户降低运维复杂度</label><label><input type="radio" name="qq1d23" value="3">iFlow方案处理速度更快</label><div class="explain">✅ 解析：佛照本次实施范围包含CPI（SAP Integration Suite），已有BTP基础设施。选择iFlow预交付包可以复用这套BTP环境，避免维护两套独立的集成平台，降低总体拥有成本。</div></div><div class="qi" data-answer="1"><div class="qt">Q5. DRC Monitor的主要使用场景是什么？</div><label><input type="radio" name="qq1d24" value="0">配置Country Version和Customizing参数</label><label><input type="radio" name="qq1d24" value="1">运营人员每日监控电子发票提交状态、处理错误、跟踪法定报告截止日期</label><label><input type="radio" name="qq1d24" value="2">财务人员用于月度结账</label><label><input type="radio" name="qq1d24" value="3">IT管理员用于系统性能监控</label><div class="explain">✅ 解析：DRC Monitor是运营层的日常工具（Fiori界面）：查看发票提交状态、处理失败发票、监控各国报告截止日期、查看审计日志。配置工作在SPRO/Customizing中完成，不在Monitor中。</div></div><button class="qbtn" onclick="submitQuiz('q1d2')">提交答案</button><div class="qres"></div></div>
+<div class="day-nav"><a href="day1.html">← Day 1</a><div style="flex:1"></div><a href="day3.html">Day 3 →</a></div>
+</div></div>
+<script>
+function submitQuiz(id){
+  const w=document.getElementById(id);let score=0,total=0;
+  w.querySelectorAll('.qi').forEach(function(q){
+    total++;const ans=parseInt(q.dataset.answer);
+    const sel=q.querySelector('input:checked');
+    const ex=q.querySelector('.explain');
+    q.querySelectorAll('label').forEach(function(l){l.classList.remove('correct','wrong');});
+    if(sel){const v=parseInt(sel.value);const labels=q.querySelectorAll('label');
+      if(v===ans){score++;labels[ans].classList.add('correct');}
+      else{labels[v].classList.add('wrong');labels[ans].classList.add('correct');}}
+    else{q.querySelectorAll('label')[ans].classList.add('correct');}
+    if(ex)ex.style.display='block';
+  });
+  const r=w.querySelector('.qres');
+  if(r)r.textContent='得分：'+score+'/'+total+(score===total?' 🎉 全部正确！':' — 建议复习解析后重试');
+}
+</script></body></html>

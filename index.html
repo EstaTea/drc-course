@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAP DRC学习营</title><style>
+:root{--navy:#0B2D47;--dark:#1B3A6B;--primary:#005EB8;--mid:#1F70C1;--steel:#4A6FA5;--muted:#6B8CB8;--light:#A8C4E0;--pale:#D0E4F7;--bg:#EBF4FF;--white:#FFFFFF;--text:#0D1B2A;--text2:#2C3E50;--r:8px;--shadow:0 2px 12px rgba(0,94,184,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topnav{background:var(--dark);padding:0 32px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav .logo{color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.topnav .logo span{color:var(--light)}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav nav a{color:var(--light);text-decoration:none;padding:6px 12px;border-radius:4px;font-size:13px;transition:.15s}
+.topnav nav a:hover,.topnav nav a.active{background:var(--primary);color:#fff}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:252px;min-width:252px;background:var(--dark);padding:20px 0;overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
+.sidebar .wk{color:var(--light);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 4px}
+.sidebar a{display:flex;align-items:center;gap:9px;color:var(--pale);text-decoration:none;padding:9px 18px;font-size:13px;border-left:3px solid transparent;transition:.15s}
+.sidebar a:hover{background:rgba(255,255,255,.07);border-left-color:var(--light)}
+.sidebar a.active{background:rgba(0,94,184,.28);border-left-color:var(--primary);color:#fff}
+.sidebar .dn{background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;min-width:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.sidebar .sep{height:1px;background:rgba(255,255,255,.08);margin:8px 14px}
+.main{flex:1;padding:32px 40px;max-width:920px}
+.hero{background:linear-gradient(135deg,#003087 0%,var(--dark) 55%,var(--primary) 100%);border-radius:var(--r);padding:36px 40px 28px;color:#fff;margin-bottom:28px;border-bottom:3px solid var(--primary)}
+.hero h1{font-size:24px;margin-bottom:8px;line-height:1.35}
+.hero .sub{color:var(--pale);font-size:13.5px;max-width:640px}
+.hero .meta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero .badge{background:rgba(255,255,255,.15);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--pale)}
+.bc{font-size:12px;color:var(--muted);margin-bottom:18px}
+.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--primary)}
+h2.sec{font-size:19px;color:var(--dark);border-left:4px solid var(--primary);padding-left:12px;margin:28px 0 14px}
+h3.sub{font-size:14.5px;color:var(--primary);margin:18px 0 8px;font-weight:700}
+p.b{font-size:14px;color:var(--text2);margin-bottom:11px;line-height:1.78}
+ul.b{font-size:14px;color:var(--text2);padding-left:20px;margin-bottom:12px;line-height:1.8}
+.box{border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:13.5px;line-height:1.72}
+.box.blue{background:var(--pale);border-left:4px solid var(--primary);color:var(--text)}
+.box.green{background:#d1fae5;border-left:4px solid #059669;color:#064e3b}
+.box.amber{background:#fef3c7;border-left:4px solid #d97706;color:#78350f}
+.box.red{background:#fee2e2;border-left:4px solid #dc2626;color:#7f1d1d}
+.steps{display:flex;gap:0;margin:18px 0;flex-wrap:wrap}
+.step{background:var(--pale);border-radius:var(--r);padding:13px 16px;font-size:13px;text-align:center;flex:1;min-width:110px;position:relative;margin-right:26px;color:var(--text)}
+.step:last-child{margin-right:0}
+.step::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:16px;font-weight:700}
+.step:last-child::after{display:none}
+.step strong{display:block;color:var(--primary);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 18px;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.st th{background:var(--dark);color:#fff;padding:10px 14px;text-align:left}
+table.st td{padding:9px 14px;border-bottom:1px solid var(--pale);color:var(--text2)}
+table.st tr:last-child td{border-bottom:none}
+table.st tr:hover td{background:var(--bg)}
+.quiz-wrap{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.quiz-wrap h3{font-size:15px;color:var(--dark);margin-bottom:14px}
+.qi{margin-bottom:18px}
+.qi .qt{font-size:14px;color:var(--text);margin-bottom:9px;font-weight:600}
+.qi label{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--text2);border:1.5px solid transparent;transition:.15s;margin-bottom:5px}
+.qi label:hover{background:var(--pale);border-color:var(--light)}
+.qi input[type=radio]{margin-top:2px;accent-color:var(--primary)}
+.qi label.correct{background:#d1fae5;border-color:#059669;color:#064e3b}
+.qi label.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.qi .explain{font-size:13px;color:var(--text2);background:var(--pale);border-radius:4px;padding:7px 11px;margin-top:5px;display:none}
+.qbtn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:14px;cursor:pointer;margin-top:4px;font-family:inherit;transition:.15s}
+.qbtn:hover{background:var(--dark)}
+.qres{font-weight:700;margin-top:10px;font-size:15px;color:var(--primary)}
+.day-nav{display:flex;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:1px solid var(--pale)}
+.day-nav a{background:var(--primary);color:#fff;text-decoration:none;padding:9px 20px;border-radius:6px;font-size:13px;transition:.15s}
+.day-nav a:hover{background:var(--dark)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.card{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--pale);cursor:pointer;text-decoration:none;transition:.15s;display:block}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,94,184,.18);border-top-color:var(--primary)}
+.card h3{font-size:13.5px;color:var(--dark);margin-bottom:5px}
+.card p{font-size:12px;color:var(--text2);line-height:1.5}
+.card .tag{display:inline-block;background:var(--pale);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:10px;margin-top:7px;font-weight:600}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.sidebar a{padding:5px 10px;border-left:none;font-size:12px}.main{padding:18px}}
+</style></head><body><nav class="topnav">
+  <a class="logo" href="index.html">SAP <span>DRC</span> 学习营</a>
+  <nav><a href="index.html">课程首页</a><a href="week1/day1.html" >Week 1</a><a href="week2/day8.html" >Week 2</a></nav>
+</nav><div class="layout"><div class="main" style="max-width:960px">
+<div class="hero">
+  <h1>SAP DRC 两周速成营</h1>
+  <div class="sub">从零掌握 Document and Reporting Compliance：第一周系统学习理论，第二周完整模拟泰国+德国双国合规项目——全程面向佛山照明FZ40/FZ33海外法人场景设计。</div>
+  <div class="meta">
+    <span class="badge">📅 共12天 · 每天45-60分钟</span>
+    <span class="badge">🎯 面向SAP咨询顾问</span>
+    <span class="badge">🌏 场景：泰国e-Tax + 德国XRechnung</span>
+  </div>
+</div>
+<h2 class="sec">Week 1 · 理论学习（7天）</h2>
+<div class="card-grid">
+  <a class="card" href="week1/day1.html"><h3>Day 1 · 什么是DRC？</h3><p>全球e-Invoicing浪潮、DRC定义、四大核心能力（Exchange/Check/Fulfil/Audit）</p><span class="tag">理论基础</span></a>
+  <a class="card" href="week1/day2.html"><h3>Day 2 · DRC架构与部署</h3><p>Business Process Compliance vs Compliance Integration、BTP云版本、Country Version机制</p><span class="tag">架构</span></a>
+  <a class="card" href="week1/day3.html"><h3>Day 3 · 电子文件合规</h3><p>出站e-Invoice生命周期、入站AP自动化、文件状态机、错误监控</p><span class="tag">E-Document</span></a>
+  <a class="card" href="week1/day4.html"><h3>Day 4 · 法定报告合规</h3><p>Statutory Reporting框架、VAT返报、Activities Checklist、审计文件</p><span class="tag">法定报告</span></a>
+  <a class="card" href="week1/day5.html"><h3>Day 5 · 泰国e-Tax Invoice</h3><p>泰国RD局ETAX系统、XML格式规范、数字签名、实时提交要求</p><span class="tag">泰国</span></a>
+  <a class="card" href="week1/day6.html"><h3>Day 6 · 德国XRechnung/ZUGFeRD</h3><p>德国电子发票强制要求、EN16931标准、ZUGFeRD PDF+XML混合格式</p><span class="tag">德国</span></a>
+  <a class="card" href="week1/day7.html"><h3>Day 7 · DRC配置框架总览</h3><p>Customizing全路径、Country Activation、Output Management集成、Week 1总结</p><span class="tag">配置框架</span></a>
+</div>
+<h2 class="sec">Week 2 · 案例模拟（5天）——泰国+德国双国实战</h2>
+<div class="box amber"><strong>案例背景：</strong>华照电器集团在S/4HANA Greenfield实施中，需要同时上线泰国子公司（FZ40型）的e-Tax Invoice合规和德国子公司（FZ33型）的XRechnung合规。你扮演DRC顾问，完成从需求分析到UAT验收的完整模拟。</div>
+<div class="card-grid">
+  <a class="card" href="week2/day8.html"><h3>Day 8 · 案例介绍</h3><p>华照集团背景、泰国/德国法规现状、DRC实施范围规划</p><span class="tag">需求分析</span></a>
+  <a class="card" href="week2/day9.html"><h3>Day 9 · 泰国DRC配置实战</h3><p>Country Version TH激活、ETAX输出类型、XML Mapping、RD系统对接</p><span class="tag">泰国配置</span></a>
+  <a class="card" href="week2/day10.html"><h3>Day 10 · 德国DRC配置实战</h3><p>Country Version DE激活、XRechnung输出设置、ZUGFeRD PDF配置、Peppol网络</p><span class="tag">德国配置</span></a>
+  <a class="card" href="week2/day11.html"><h3>Day 11 · 监控与错误处理</h3><p>Compliance Monitor操作、错误分类与重提交、审计日志检查</p><span class="tag">运维监控</span></a>
+  <a class="card" href="week2/day12.html"><h3>Day 12 · 上线验收与总结</h3><p>UAT测试场景执行、顾问交付物清单、佛照FZ40/FZ33应用建议</p><span class="tag">验收</span></a>
+</div>
+<div class="box blue"><strong>💡 与佛照项目的关联：</strong>泰国FZ40对应佛照泰国子公司，德国FZ33对应德国公司，两者都在本次S/4HANA实施范围内。本课程的所有配置步骤可直接应用到佛照实际项目中。</div>
+</div></div><script>
+function submitQuiz(id){
+  const w=document.getElementById(id);let score=0,total=0;
+  w.querySelectorAll('.qi').forEach(function(q){
+    total++;const ans=parseInt(q.dataset.answer);
+    const sel=q.querySelector('input:checked');
+    const ex=q.querySelector('.explain');
+    q.querySelectorAll('label').forEach(function(l){l.classList.remove('correct','wrong');});
+    if(sel){const v=parseInt(sel.value);const labels=q.querySelectorAll('label');
+      if(v===ans){score++;labels[ans].classList.add('correct');}
+      else{labels[v].classList.add('wrong');labels[ans].classList.add('correct');}}
+    else{q.querySelectorAll('label')[ans].classList.add('correct');}
+    if(ex)ex.style.display='block';
+  });
+  const r=w.querySelector('.qres');
+  if(r)r.textContent='得分：'+score+'/'+total+(score===total?' 🎉 全部正确！':' — 建议复习解析后重试');
+}
+</script></body></html>

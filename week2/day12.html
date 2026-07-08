@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 12 · 上线验收与项目总结 · SAP DRC学习营</title>
+<style>
+:root{--navy:#0B2D47;--dark:#1B3A6B;--primary:#005EB8;--mid:#1F70C1;--steel:#4A6FA5;--muted:#6B8CB8;--light:#A8C4E0;--pale:#D0E4F7;--bg:#EBF4FF;--white:#FFFFFF;--text:#0D1B2A;--text2:#2C3E50;--r:8px;--shadow:0 2px 12px rgba(0,94,184,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topnav{background:var(--dark);padding:0 32px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav .logo{color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.topnav .logo span{color:var(--light)}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav nav a{color:var(--light);text-decoration:none;padding:6px 12px;border-radius:4px;font-size:13px;transition:.15s}
+.topnav nav a:hover,.topnav nav a.active{background:var(--primary);color:#fff}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:252px;min-width:252px;background:var(--dark);padding:20px 0;overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
+.sidebar .wk{color:var(--light);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 4px}
+.sidebar a{display:flex;align-items:center;gap:9px;color:var(--pale);text-decoration:none;padding:9px 18px;font-size:13px;border-left:3px solid transparent;transition:.15s}
+.sidebar a:hover{background:rgba(255,255,255,.07);border-left-color:var(--light)}
+.sidebar a.active{background:rgba(0,94,184,.28);border-left-color:var(--primary);color:#fff}
+.sidebar .dn{background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;min-width:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.sidebar .sep{height:1px;background:rgba(255,255,255,.08);margin:8px 14px}
+.main{flex:1;padding:32px 40px;max-width:920px}
+.hero{background:linear-gradient(135deg,#003087 0%,var(--dark) 55%,var(--primary) 100%);border-radius:var(--r);padding:36px 40px 28px;color:#fff;margin-bottom:28px;border-bottom:3px solid var(--primary)}
+.hero h1{font-size:24px;margin-bottom:8px;line-height:1.35}
+.hero .sub{color:var(--pale);font-size:13.5px;max-width:640px}
+.hero .meta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero .badge{background:rgba(255,255,255,.15);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--pale)}
+.bc{font-size:12px;color:var(--muted);margin-bottom:18px}
+.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--primary)}
+h2.sec{font-size:19px;color:var(--dark);border-left:4px solid var(--primary);padding-left:12px;margin:28px 0 14px}
+h3.sub{font-size:14.5px;color:var(--primary);margin:18px 0 8px;font-weight:700}
+p.b{font-size:14px;color:var(--text2);margin-bottom:11px;line-height:1.78}
+ul.b{font-size:14px;color:var(--text2);padding-left:20px;margin-bottom:12px;line-height:1.8}
+.box{border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:13.5px;line-height:1.72}
+.box.blue{background:var(--pale);border-left:4px solid var(--primary);color:var(--text)}
+.box.green{background:#d1fae5;border-left:4px solid #059669;color:#064e3b}
+.box.amber{background:#fef3c7;border-left:4px solid #d97706;color:#78350f}
+.box.red{background:#fee2e2;border-left:4px solid #dc2626;color:#7f1d1d}
+.steps{display:flex;gap:0;margin:18px 0;flex-wrap:wrap}
+.step{background:var(--pale);border-radius:var(--r);padding:13px 16px;font-size:13px;text-align:center;flex:1;min-width:110px;position:relative;margin-right:26px;color:var(--text)}
+.step:last-child{margin-right:0}
+.step::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:16px;font-weight:700}
+.step:last-child::after{display:none}
+.step strong{display:block;color:var(--primary);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 18px;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.st th{background:var(--dark);color:#fff;padding:10px 14px;text-align:left}
+table.st td{padding:9px 14px;border-bottom:1px solid var(--pale);color:var(--text2)}
+table.st tr:last-child td{border-bottom:none}
+table.st tr:hover td{background:var(--bg)}
+.quiz-wrap{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.quiz-wrap h3{font-size:15px;color:var(--dark);margin-bottom:14px}
+.qi{margin-bottom:18px}
+.qi .qt{font-size:14px;color:var(--text);margin-bottom:9px;font-weight:600}
+.qi label{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--text2);border:1.5px solid transparent;transition:.15s;margin-bottom:5px}
+.qi label:hover{background:var(--pale);border-color:var(--light)}
+.qi input[type=radio]{margin-top:2px;accent-color:var(--primary)}
+.qi label.correct{background:#d1fae5;border-color:#059669;color:#064e3b}
+.qi label.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.qi .explain{font-size:13px;color:var(--text2);background:var(--pale);border-radius:4px;padding:7px 11px;margin-top:5px;display:none}
+.qbtn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:14px;cursor:pointer;margin-top:4px;font-family:inherit;transition:.15s}
+.qbtn:hover{background:var(--dark)}
+.qres{font-weight:700;margin-top:10px;font-size:15px;color:var(--primary)}
+.day-nav{display:flex;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:1px solid var(--pale)}
+.day-nav a{background:var(--primary);color:#fff;text-decoration:none;padding:9px 20px;border-radius:6px;font-size:13px;transition:.15s}
+.day-nav a:hover{background:var(--dark)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.card{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--pale);cursor:pointer;text-decoration:none;transition:.15s;display:block}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,94,184,.18);border-top-color:var(--primary)}
+.card h3{font-size:13.5px;color:var(--dark);margin-bottom:5px}
+.card p{font-size:12px;color:var(--text2);line-height:1.5}
+.card .tag{display:inline-block;background:var(--pale);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:10px;margin-top:7px;font-weight:600}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.sidebar a{padding:5px 10px;border-left:none;font-size:12px}.main{padding:18px}}
+</style></head><body>
+<nav class="topnav">
+  <a class="logo" href="../index.html">SAP <span>DRC</span> 学习营</a>
+  <nav><a href="../index.html">课程首页</a><a href="../week1/day1.html" >Week 1</a><a href="../week2/day8.html" class="active">Week 2</a></nav>
+</nav>
+<div class="layout">
+<div class="sidebar"><div class="wk">第一周 · 理论学习</div><a href="../week1/day1.html" class=""><span class="dn">D1</span>什么是DRC？</a><a href="../week1/day2.html" class=""><span class="dn">D2</span>DRC架构与部署模式</a><a href="../week1/day3.html" class=""><span class="dn">D3</span>电子文件合规（E-Document）</a><a href="../week1/day4.html" class=""><span class="dn">D4</span>法定报告合规（Statutory Reporting）</a><a href="../week1/day5.html" class=""><span class="dn">D5</span>泰国e-Tax Invoice合规</a><a href="../week1/day6.html" class=""><span class="dn">D6</span>德国XRechnung/ZUGFeRD合规</a><a href="../week1/day7.html" class=""><span class="dn">D7</span>DRC配置框架总览</a><div class="wk">第二周 · 案例模拟</div><div class="sep"></div><a href="day8.html" class=""><span class="dn">D8</span>案例介绍：华照集团</a><a href="day9.html" class=""><span class="dn">D9</span>泰国法人DRC配置实战</a><a href="day10.html" class=""><span class="dn">D10</span>德国法人DRC配置实战</a><a href="day11.html" class=""><span class="dn">D11</span>监控、错误处理与审计</a><a href="day12.html" class="active"><span class="dn">D12</span>上线验收与项目总结</a></div>
+<div class="main">
+<div class="bc"><a href="../index.html">课程首页</a> / Week 2 · 案例模拟 / Day 12</div>
+
+<div class="hero">
+  <h1>Day 12 · 上线验收与项目总结</h1>
+  <div class="sub">UAT验收执行、华照集团DRC成果、佛照FZ40/FZ33应用建议</div>
+  <div class="meta"><span class="badge">⏱ 约55分钟</span><span class="badge">✅ 验收收尾</span></div>
+</div>
+
+<h2 class="sec">12.1 华照集团DRC上线最终成果</h2>
+<table class="st">
+  <tr><th>验收指标</th><th>目标</th><th>实际达成</th><th>状态</th></tr>
+  <tr><td>泰国ETAX出站发票提交成功率（Sandbox验证）</td><td>≥99%</td><td>99.6%（500张测试发票）</td><td>✅</td></tr>
+  <tr><td>HLD_TH客户TIN补全率</td><td>100%</td><td>100%（MDG-BP批量更新完成）</td><td>✅</td></tr>
+  <tr><td>泰国数字CA证书安装</td><td>上线前完成</td><td>Week 6完成安装并测试</td><td>✅</td></tr>
+  <tr><td>德国XRechnung B2G（2个政府客户）</td><td>100%成功接收确认</td><td>100%（Peppol测试验证）</td><td>✅</td></tr>
+  <tr><td>德国ZUGFeRD B2B</td><td>格式验证通过</td><td>通过EN16931合规检查</td><td>✅</td></tr>
+  <tr><td>入站XRechnung AP自动化</td><td>匹配成功率≥90%</td><td>94%（剩余6%进入人工队列）</td><td>✅</td></tr>
+  <tr><td>Leitweg-ID补全（2个政府客户）</td><td>100%</td><td>100%</td><td>✅</td></tr>
+  <tr><td>UAT测试场景（12个）</td><td>全部通过</td><td>12/12通过</td><td>✅</td></tr>
+  <tr><td>法定报告（PP.30/USt-VA）Activities流程</td><td>流程通畅</td><td>完成2次模拟申报测试</td><td>✅</td></tr>
+</table>
+
+<h2 class="sec">12.2 DRC顾问项目交付物清单</h2>
+<table class="st">
+  <tr><th>交付物</th><th>内容</th><th>状态</th></tr>
+  <tr><td>DRC实施范围文件</td><td>泰国+德国合规需求分析，优先级矩阵</td><td>✅</td></tr>
+  <tr><td>DRC配置文档（TH+DE）</td><td>完整SPRO配置截图+说明（Country Version/Output Type/号码范围）</td><td>✅</td></tr>
+  <tr><td>BTP iFlow配置文档</td><td>泰国RD API + 德国Peppol Access Point连接配置</td><td>✅</td></tr>
+  <tr><td>UAT测试脚本（12个场景）</td><td>泰国6个 + 德国6个，含测试数据和预期结果</td><td>✅</td></tr>
+  <tr><td>运营手册（DRC Monitor操作指南）</td><td>日常操作流程、错误处理SOP、月度法定报告操作步骤</td><td>✅</td></tr>
+  <tr><td>证书管理手册</td><td>泰国CA证书申请/续签流程、BTP Keystore管理步骤</td><td>✅</td></tr>
+  <tr><td>DRC数据质量改进建议</td><td>MDG-BP必填字段增强（TIN/Leitweg-ID/Peppol ID）、与MDG团队交接</td><td>✅</td></tr>
+</table>
+
+<h2 class="sec">12.3 经验教训：DRC项目常见风险</h2>
+<table class="st">
+  <tr><th>风险</th><th>华照应对</th><th>通用建议</th></tr>
+  <tr><td>泰国CA证书申请延迟（最长6周）</td><td>Week 2即启动申请，Week 6完成</td><td>DRC立项时立即启动证书申请，不等蓝图完成</td></tr>
+  <tr><td>客户TIN/Leitweg-ID数据缺失</td><td>通过MDG-BP批量CR在上线前4周补全</td><td>DRC与MDG必须联合启动数据质量清洗</td></tr>
+  <tr><td>德国政府客户Leitweg-ID频繁变更</td><td>建立定期检查机制（每季度联系客户确认）</td><td>在MDG-BP中设置Leitweg-ID"有效期"字段</td></tr>
+  <tr><td>BTP配置技能不足（团队首次接触）</td><td>提前安排BTP Integration Suite培训</td><td>DRC项目必须有BTP集成能力的顾问参与</td></tr>
+  <tr><td>泰国RD Sandbox测试时间窗口有限</td><td>提前1个月向RD申请Sandbox访问权限</td><td>与税务机关的接口测试申请要提前，不能临时突击</td></tr>
+</table>
+
+<h2 class="sec">🎯 佛照FZ40/FZ33应用建议</h2>
+<div class="box green">
+<strong>把华照案例经验直接映射到佛照：</strong><br><br>
+🔁 <strong>FZ40（泰国）</strong>：与华照HLD_TH场景完全一致。立即启动泰国CA证书申请；通过MDG-BP补全客户TIN（调研中发现类似缺失问题）；发票号码范围按泰国法规配置连续序列。<br><br>
+🔁 <strong>FZ33（德国）</strong>：FZ33是销售公司，B2G业务需要立即上线XRechnung；B2B场景用ZUGFeRD；注册Peppol ID；收集德国客户的Leitweg-ID并通过MDG-BP维护。<br><br>
+🔁 <strong>MDG+DRC联动</strong>：在MDG-BP的泰国/德国客户CR类型中，将TIN/Leitweg-ID/Peppol ID设置为<strong>必填字段</strong>（BRF+规则），防止新建客户时遗漏这些合规关键字段。<br><br>
+🔁 <strong>项目时间线</strong>：泰国证书申请（阻断项）必须在佛照DRC蓝图评审后立即启动，不能等到系统实现阶段。
+</div>
+
+<h2 class="sec">🎓 两周DRC课程总结</h2>
+<table class="st">
+  <tr><th>Day</th><th>掌握的能力</th></tr>
+  <tr><td>1-2</td><td>DRC的定义、四大能力、BPC+CI架构、Country Version机制</td></tr>
+  <tr><td>3-4</td><td>E-Document生命周期、法定报告Activities流程、VAT申报</td></tr>
+  <tr><td>5-6</td><td>泰国ETAX全套要求（TIN/证书/号码范围）；德国XRechnung/ZUGFeRD/Peppol/GoBD</td></tr>
+  <tr><td>7</td><td>DRC完整Customizing路径、8步激活顺序、MDG与DRC联动</td></tr>
+  <tr><td>8-9</td><td>泰国DRC完整配置实战（Country Version→Output Type→iFlow→UAT）</td></tr>
+  <tr><td>10-11</td><td>德国DRC完整配置（XRechnung路由→ZUGFeRD→Peppol→入站AP→GoBD）+ 运维监控SOP</td></tr>
+  <tr><td>12</td><td>UAT验收、顾问交付物、经验教训、佛照应用建议</td></tr>
+</table>
+<div class="box blue" style="text-align:center;font-size:15px;padding:24px;margin-top:20px">
+🎉 <strong>恭喜完成SAP DRC两周速成营全部12天！</strong><br><br>
+你已具备在佛照FZ40（泰国）和FZ33（德国）场景中担任DRC顾问的理论和实战能力。<br>
+结合MDG课程的主数据治理知识，两个模块协同可以为佛照海外法人构建完整的合规体系。
+</div>
+<div class="quiz-wrap" id="q2d12"><h3>📝 知识测验</h3><div class="qi" data-answer="1"><div class="qt">Q1. 华照集团DRC项目中，"泰国CA证书申请"在Week 2就启动（而不是等蓝图完成后），这个决策的依据是什么？</div><label><input type="radio" name="qq2d120" value="0">Week 2的蓝图刚好完成</label><label><input type="radio" name="qq2d120" value="1">证书申请需要4-6周，是阻断项，越早启动越好，不能等蓝图完成后再启动</label><label><input type="radio" name="qq2d120" value="2">SAP Activate方法论要求Week 2启动证书申请</label><label><input type="radio" name="qq2d120" value="3">只有Week 2有足够的人员处理</label><div class="explain">✅ 解析：阻断项的处理原则：越早启动越好，不能等蓝图完成。证书申请是行政流程（与当地CA机构互动），不依赖SAP技术蓝图。Week 2启动申请，Week 6完成安装，给测试留了足够时间。</div></div><div class="qi" data-answer="1"><div class="qt">Q2. 入站XRechnung AP自动化中，华照实现了94%的匹配成功率，剩余6%进入人工队列，这个结果说明什么？</div><label><input type="radio" name="qq2d121" value="0">配置失败，应该100%自动匹配</label><label><input type="radio" name="qq2d121" value="1">94%是合理结果：部分发票有正常差异（汇率、小数舍入）需要人工确认；追求100%自动化反而可能造成错误过账</label><label><input type="radio" name="qq2d121" value="2">系统存在严重bug需要修复</label><label><input type="radio" name="qq2d121" value="3">应该降低容差阈值到0，强制所有差异人工处理</label><div class="explain">✅ 解析：三单匹配的健康状态是94-97%自动成功，剩余进入人工队列。100%自动匹配意味着容差设置太宽松（可能错误过账）；100%人工意味着失去了自动化价值。94%是合理的平衡点，人工处理量控制在合理范围内。</div></div><div class="qi" data-answer="1"><div class="qt">Q3. DRC顾问在项目结束时的"证书管理手册"交付物，最核心的内容是什么？</div><label><input type="radio" name="qq2d122" value="0">证书的加密算法技术参数</label><label><input type="radio" name="qq2d122" value="1">泰国CA证书的申请/续签流程，包括何时续签（到期前60天）、如何安装到BTP Keystore</label><label><input type="radio" name="qq2d122" value="2">证书的购买价格清单</label><label><input type="radio" name="qq2d122" value="3">证书存储格式（PEM vs DER）</label><div class="explain">✅ 解析：证书管理手册的最大价值是"续签流程"——告诉未来的运营团队：多久到期、提前多久申请、从哪个CA申请、如何安装到BTP。没有这个手册，当负责的顾问离开后，运营团队可能忘记续签导致业务中断。</div></div><div class="qi" data-answer="1"><div class="qt">Q4. 佛照FZ33在MDG-BP配置中，应将哪些字段设置为"德国客户"的必填项（通过BRF+规则）？</div><label><input type="radio" name="qq2d123" value="0">只需要客户名称和地址</label><label><input type="radio" name="qq2d123" value="1">德国VAT号（USt-IdNr.）、Leitweg-ID（政府客户）、Peppol ID（有Peppol注册的企业客户），这些是DRC合规的关键字段</label><label><input type="radio" name="qq2d123" value="2">只需要Leitweg-ID</label><label><input type="radio" name="qq2d123" value="3">不需要设置必填，由客户自行维护</label><div class="explain">✅ 解析：MDG+DRC联动的核心：在MDG-BP的德国客户CR类型中，将DRC依赖的合规字段设为必填（通过BRF+）——VAT号必填；政府客户的Leitweg-ID必填；有Peppol的企业Peppol ID必填。防止新建客户时遗漏，事后补全成本更高。</div></div><div class="qi" data-answer="1"><div class="qt">Q5. 以下哪个是佛照FZ40 DRC实施的最优先行动（比其他所有配置都要优先）？</div><label><input type="radio" name="qq2d124" value="0">配置Output Type ETAX_TH</label><label><input type="radio" name="qq2d124" value="1">立即启动泰国认可CA数字证书申请（阻断项，申请周期4-6周）</label><label><input type="radio" name="qq2d124" value="2">测试BTP iFlow连接</label><label><input type="radio" name="qq2d124" value="3">补全客户TIN数据</label><div class="explain">✅ 解析：泰国CA证书是技术阻断项：没有有效证书，所有其他配置（Output Type、iFlow、TIN数据）即使完成，发票也无法正常签名提交。而证书申请有固定周期（4-6周），必须最先启动。其他配置可以在申请等待期间并行推进。</div></div><button class="qbtn" onclick="submitQuiz('q2d12')">提交答案</button><div class="qres"></div></div>
+<div class="day-nav"><a href="day11.html">← Day 11</a><div style="flex:1"></div><span></span></div>
+</div></div>
+<script>
+function submitQuiz(id){
+  const w=document.getElementById(id);let score=0,total=0;
+  w.querySelectorAll('.qi').forEach(function(q){
+    total++;const ans=parseInt(q.dataset.answer);
+    const sel=q.querySelector('input:checked');
+    const ex=q.querySelector('.explain');
+    q.querySelectorAll('label').forEach(function(l){l.classList.remove('correct','wrong');});
+    if(sel){const v=parseInt(sel.value);const labels=q.querySelectorAll('label');
+      if(v===ans){score++;labels[ans].classList.add('correct');}
+      else{labels[v].classList.add('wrong');labels[ans].classList.add('correct');}}
+    else{q.querySelectorAll('label')[ans].classList.add('correct');}
+    if(ex)ex.style.display='block';
+  });
+  const r=w.querySelector('.qres');
+  if(r)r.textContent='得分：'+score+'/'+total+(score===total?' 🎉 全部正确！':' — 建议复习解析后重试');
+}
+</script></body></html>

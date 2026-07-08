@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 11 · 监控、错误处理与审计 · SAP DRC学习营</title>
+<style>
+:root{--navy:#0B2D47;--dark:#1B3A6B;--primary:#005EB8;--mid:#1F70C1;--steel:#4A6FA5;--muted:#6B8CB8;--light:#A8C4E0;--pale:#D0E4F7;--bg:#EBF4FF;--white:#FFFFFF;--text:#0D1B2A;--text2:#2C3E50;--r:8px;--shadow:0 2px 12px rgba(0,94,184,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+.topnav{background:var(--dark);padding:0 32px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.topnav .logo{color:#fff;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}.topnav .logo span{color:var(--light)}
+.topnav nav{display:flex;gap:4px;margin-left:auto}
+.topnav nav a{color:var(--light);text-decoration:none;padding:6px 12px;border-radius:4px;font-size:13px;transition:.15s}
+.topnav nav a:hover,.topnav nav a.active{background:var(--primary);color:#fff}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:252px;min-width:252px;background:var(--dark);padding:20px 0;overflow-y:auto;position:sticky;top:56px;height:calc(100vh - 56px)}
+.sidebar .wk{color:var(--light);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 18px 4px}
+.sidebar a{display:flex;align-items:center;gap:9px;color:var(--pale);text-decoration:none;padding:9px 18px;font-size:13px;border-left:3px solid transparent;transition:.15s}
+.sidebar a:hover{background:rgba(255,255,255,.07);border-left-color:var(--light)}
+.sidebar a.active{background:rgba(0,94,184,.28);border-left-color:var(--primary);color:#fff}
+.sidebar .dn{background:var(--primary);color:#fff;border-radius:50%;width:22px;height:22px;min-width:22px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.sidebar .sep{height:1px;background:rgba(255,255,255,.08);margin:8px 14px}
+.main{flex:1;padding:32px 40px;max-width:920px}
+.hero{background:linear-gradient(135deg,#003087 0%,var(--dark) 55%,var(--primary) 100%);border-radius:var(--r);padding:36px 40px 28px;color:#fff;margin-bottom:28px;border-bottom:3px solid var(--primary)}
+.hero h1{font-size:24px;margin-bottom:8px;line-height:1.35}
+.hero .sub{color:var(--pale);font-size:13.5px;max-width:640px}
+.hero .meta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero .badge{background:rgba(255,255,255,.15);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--pale)}
+.bc{font-size:12px;color:var(--muted);margin-bottom:18px}
+.bc a{color:var(--muted);text-decoration:none}.bc a:hover{color:var(--primary)}
+h2.sec{font-size:19px;color:var(--dark);border-left:4px solid var(--primary);padding-left:12px;margin:28px 0 14px}
+h3.sub{font-size:14.5px;color:var(--primary);margin:18px 0 8px;font-weight:700}
+p.b{font-size:14px;color:var(--text2);margin-bottom:11px;line-height:1.78}
+ul.b{font-size:14px;color:var(--text2);padding-left:20px;margin-bottom:12px;line-height:1.8}
+.box{border-radius:var(--r);padding:14px 18px;margin-bottom:14px;font-size:13.5px;line-height:1.72}
+.box.blue{background:var(--pale);border-left:4px solid var(--primary);color:var(--text)}
+.box.green{background:#d1fae5;border-left:4px solid #059669;color:#064e3b}
+.box.amber{background:#fef3c7;border-left:4px solid #d97706;color:#78350f}
+.box.red{background:#fee2e2;border-left:4px solid #dc2626;color:#7f1d1d}
+.steps{display:flex;gap:0;margin:18px 0;flex-wrap:wrap}
+.step{background:var(--pale);border-radius:var(--r);padding:13px 16px;font-size:13px;text-align:center;flex:1;min-width:110px;position:relative;margin-right:26px;color:var(--text)}
+.step:last-child{margin-right:0}
+.step::after{content:"→";position:absolute;right:-20px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:16px;font-weight:700}
+.step:last-child::after{display:none}
+.step strong{display:block;color:var(--primary);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 18px;background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table.st th{background:var(--dark);color:#fff;padding:10px 14px;text-align:left}
+table.st td{padding:9px 14px;border-bottom:1px solid var(--pale);color:var(--text2)}
+table.st tr:last-child td{border-bottom:none}
+table.st tr:hover td{background:var(--bg)}
+.quiz-wrap{background:var(--white);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin:22px 0}
+.quiz-wrap h3{font-size:15px;color:var(--dark);margin-bottom:14px}
+.qi{margin-bottom:18px}
+.qi .qt{font-size:14px;color:var(--text);margin-bottom:9px;font-weight:600}
+.qi label{display:flex;align-items:flex-start;gap:9px;padding:7px 11px;border-radius:6px;cursor:pointer;font-size:13.5px;color:var(--text2);border:1.5px solid transparent;transition:.15s;margin-bottom:5px}
+.qi label:hover{background:var(--pale);border-color:var(--light)}
+.qi input[type=radio]{margin-top:2px;accent-color:var(--primary)}
+.qi label.correct{background:#d1fae5;border-color:#059669;color:#064e3b}
+.qi label.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.qi .explain{font-size:13px;color:var(--text2);background:var(--pale);border-radius:4px;padding:7px 11px;margin-top:5px;display:none}
+.qbtn{background:var(--primary);color:#fff;border:none;border-radius:6px;padding:10px 22px;font-size:14px;cursor:pointer;margin-top:4px;font-family:inherit;transition:.15s}
+.qbtn:hover{background:var(--dark)}
+.qres{font-weight:700;margin-top:10px;font-size:15px;color:var(--primary)}
+.day-nav{display:flex;justify-content:space-between;margin-top:36px;padding-top:18px;border-top:1px solid var(--pale)}
+.day-nav a{background:var(--primary);color:#fff;text-decoration:none;padding:9px 20px;border-radius:6px;font-size:13px;transition:.15s}
+.day-nav a:hover{background:var(--dark)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:24px}
+.card{background:var(--white);border-radius:var(--r);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--pale);cursor:pointer;text-decoration:none;transition:.15s;display:block}
+.card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,94,184,.18);border-top-color:var(--primary)}
+.card h3{font-size:13.5px;color:var(--dark);margin-bottom:5px}
+.card p{font-size:12px;color:var(--text2);line-height:1.5}
+.card .tag{display:inline-block;background:var(--pale);color:var(--primary);font-size:11px;padding:2px 8px;border-radius:10px;margin-top:7px;font-weight:600}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.sidebar a{padding:5px 10px;border-left:none;font-size:12px}.main{padding:18px}}
+</style></head><body>
+<nav class="topnav">
+  <a class="logo" href="../index.html">SAP <span>DRC</span> 学习营</a>
+  <nav><a href="../index.html">课程首页</a><a href="../week1/day1.html" >Week 1</a><a href="../week2/day8.html" class="active">Week 2</a></nav>
+</nav>
+<div class="layout">
+<div class="sidebar"><div class="wk">第一周 · 理论学习</div><a href="../week1/day1.html" class=""><span class="dn">D1</span>什么是DRC？</a><a href="../week1/day2.html" class=""><span class="dn">D2</span>DRC架构与部署模式</a><a href="../week1/day3.html" class=""><span class="dn">D3</span>电子文件合规（E-Document）</a><a href="../week1/day4.html" class=""><span class="dn">D4</span>法定报告合规（Statutory Reporting）</a><a href="../week1/day5.html" class=""><span class="dn">D5</span>泰国e-Tax Invoice合规</a><a href="../week1/day6.html" class=""><span class="dn">D6</span>德国XRechnung/ZUGFeRD合规</a><a href="../week1/day7.html" class=""><span class="dn">D7</span>DRC配置框架总览</a><div class="wk">第二周 · 案例模拟</div><div class="sep"></div><a href="day8.html" class=""><span class="dn">D8</span>案例介绍：华照集团</a><a href="day9.html" class=""><span class="dn">D9</span>泰国法人DRC配置实战</a><a href="day10.html" class=""><span class="dn">D10</span>德国法人DRC配置实战</a><a href="day11.html" class="active"><span class="dn">D11</span>监控、错误处理与审计</a><a href="day12.html" class=""><span class="dn">D12</span>上线验收与项目总结</a></div>
+<div class="main">
+<div class="bc"><a href="../index.html">课程首页</a> / Week 2 · 案例模拟 / Day 11</div>
+
+<div class="hero">
+  <h1>Day 11 · 监控、错误处理与审计</h1>
+  <div class="sub">DRC Monitor日常操作、错误分类与处理SOP、审计日志使用</div>
+  <div class="meta"><span class="badge">⏱ 约55分钟</span><span class="badge">📊 运维监控</span></div>
+</div>
+
+<h2 class="sec">11.1 DRC Monitor：运营人员的日常工具</h2>
+<p class="b">DRC Monitor（Fiori应用）是DRC实施上线后的核心操作界面，运营人员每天必用：</p>
+<table class="st">
+  <tr><th>Monitor功能区</th><th>主要操作</th><th>使用频率</th></tr>
+  <tr><td>Electronic Documents Overview</td><td>查看所有e-Invoice的状态（Acknowledged/Error/Pending）</td><td>每日</td></tr>
+  <tr><td>Error List</td><td>显示所有Error状态发票，点击查看错误代码和原因</td><td>每日（发现问题立即处理）</td></tr>
+  <tr><td>Resubmit</td><td>修复错误后，选择发票 → 重新提交到税务机关</td><td>按需</td></tr>
+  <tr><td>Compliance Status</td><td>法定报告截止日期和完成状态（Activities Checklist集成视图）</td><td>每月</td></tr>
+  <tr><td>Audit Log</td><td>查看单张发票的完整提交历史（每次提交/响应的时间和内容）</td><td>审计时</td></tr>
+  <tr><td>Statistics</td><td>发票提交成功率、错误率统计图表</td><td>每周</td></tr>
+</table>
+
+<h2 class="sec">11.2 错误分类与标准处理SOP</h2>
+<p class="b">DRC错误按根本原因分为四类，每类有标准处理流程：</p>
+<table class="st">
+  <tr><th>错误类型</th><th>常见原因</th><th>处理SOP</th><th>处理时限</th></tr>
+  <tr><td>主数据错误</td><td>客户TIN为空/格式错误、Leitweg-ID缺失</td><td>1.查看错误代码 → 2.通过MDG-BP发起变更CR补全字段 → 3.CR审批通过后重新提交</td><td>当日处理</td></tr>
+  <tr><td>格式/映射错误</td><td>Document Type Mapping配置不全、XML字段长度超限</td><td>1.SPRO检查映射配置 → 2.修正配置 → 3.重新提交</td><td>当日处理（IT协助）</td></tr>
+  <tr><td>网络/接口错误</td><td>BTP iFlow不可用、税务机关API超时</td><td>1.检查BTP Integration Suite状态 → 2.等待接口恢复 → 3.批量重提</td><td>接口恢复后立即重提</td></tr>
+  <tr><td>业务规则错误</td><td>税务机关拒绝（如发票号重复、日期超出时限）</td><td>1.查看税务机关返回的具体拒绝代码 → 2.按法规要求处理（如取消重开） → 3.咨询当地税务顾问</td><td>当日或1个工作日</td></tr>
+</table>
+
+<h2 class="sec">11.3 泰国ETAX常见错误代码</h2>
+<table class="st">
+  <tr><th>RD返回代码</th><th>错误含义</th><th>处理方法</th></tr>
+  <tr><td>ERR001</td><td>卖方TIN格式错误（非13位）</td><td>检查公司代码主数据中的TIN配置</td></tr>
+  <tr><td>ERR002</td><td>买方TIN不存在于RD系统中</td><td>联系客户确认正确TIN，通过MDG-BP更新</td></tr>
+  <tr><td>ERR003</td><td>发票号重复（已提交过）</td><td>检查是否意外重复提交；如需取消原发票，走取消流程</td></tr>
+  <tr><td>ERR010</td><td>数字签名验证失败</td><td>检查证书是否过期；联系CA更新证书</td></tr>
+  <tr><td>WARN001</td><td>发票日期超出提交时限（超T+1）</td><td>警告（仍接受），但需记录原因；频繁发生需检查自动触发配置</td></tr>
+</table>
+
+<h2 class="sec">11.4 德国常见错误处理</h2>
+<table class="st">
+  <tr><th>错误场景</th><th>错误原因</th><th>处理方法</th></tr>
+  <tr><td>XRechnung被退回</td><td>Leitweg-ID无效或已变更</td><td>联系政府机构确认最新Leitweg-ID，MDG-BP更新后重发</td></tr>
+  <tr><td>Peppol发送失败</td><td>收件方Peppol ID在网络中不存在</td><td>确认对方Peppol注册状态；改用ZUGFeRD邮件发送作为备选</td></tr>
+  <tr><td>ZUGFeRD XML解析错误</td><td>内嵌XML不符合EN16931标准</td><td>检查Country Version DE是否为最新版本；可能需要应用SAP补丁</td></tr>
+</table>
+
+<h2 class="sec">11.5 上线后运营机制建议</h2>
+<table class="st">
+  <tr><th>运营活动</th><th>频率</th><th>负责人</th><th>关键指标</th></tr>
+  <tr><td>DRC Monitor错误检查</td><td>每天上午</td><td>财务AP/AR运营人员</td><td>Error率&lt;1%</td></tr>
+  <tr><td>月度法定报告完成</td><td>每月（截止日前5个工作日启动）</td><td>财务Controller</td><td>按时提交率100%</td></tr>
+  <tr><td>数字证书有效期监控</td><td>每季度检查</td><td>IT/Basis</td><td>证书到期前60天续签</td></tr>
+  <tr><td>DRC Country Version更新</td><td>SAP发布更新时</td><td>SAP顾问/IT</td><td>法规变更30天内应用</td></tr>
+  <tr><td>发票提交成功率统计</td><td>每月</td><td>财务Controller</td><td>成功率≥99%</td></tr>
+</table>
+<div class="quiz-wrap" id="q2d11"><h3>📝 知识测验</h3><div class="qi" data-answer="2"><div class="qt">Q1. 运营人员每天早上打开DRC Monitor，最先应该查看哪个功能区？</div><label><input type="radio" name="qq2d110" value="0">Statistics（统计图表）</label><label><input type="radio" name="qq2d110" value="1">Audit Log（审计日志）</label><label><input type="radio" name="qq2d110" value="2">Error List（错误列表）——确认是否有前一天或昨晚的未处理错误</label><label><input type="radio" name="qq2d110" value="3">Electronic Documents Overview（总体概览）</label><div class="explain">✅ 解析：Error List是每日第一优先：有未处理的Error发票意味着发票未合法提交，可能影响客户的发票有效性（泰国发票未获RD时间戳不是有效发票）。必须当日处理，不能积压。</div></div><div class="qi" data-answer="2"><div class="qt">Q2. 泰国ETAX错误代码ERR010（数字签名验证失败）的根本原因最可能是什么？</div><label><input type="radio" name="qq2d111" value="0">客户TIN填写错误</label><label><input type="radio" name="qq2d111" value="1">发票号重复</label><label><input type="radio" name="qq2d111" value="2">泰国CA颁发的数字证书已过期或吊销</label><label><input type="radio" name="qq2d111" value="3">发票金额格式错误</label><div class="explain">✅ 解析：ERR010=签名验证失败，说明RD局无法验证发票的数字签名。最常见原因是证书过期（泰国CA证书通常1-3年有效期）。需要检查STRUST中证书有效期，提前续签。这也是为什么需要每季度监控证书有效期。</div></div><div class="qi" data-answer="1"><div class="qt">Q3. 当德国供应商发来的XRechnung因"Leitweg-ID无效"被退回时，正确的处理步骤是？</div><label><input type="radio" name="qq2d112" value="0">直接拒绝该供应商发票，要求重新开具纸质发票</label><label><input type="radio" name="qq2d112" value="1">联系该政府机构确认当前有效的Leitweg-ID，通过MDG-BP更新后，要求供应商重发到新Leitweg-ID（或重配后由系统自动路由）</label><label><input type="radio" name="qq2d112" value="2">等待供应商自行处理</label><label><input type="radio" name="qq2d112" value="3">联系SAP支持</label><label><input type="radio" name="qq2d112" value="4"></label><div class="explain">✅ 解析：Leitweg-ID可能已更新（政府机构部门重组等）。处理流程：①联系对应政府机构确认最新Leitweg-ID；②通过MDG-BP正式更新（走审批流程）；③通知供应商使用新地址重新发送。</div></div><div class="qi" data-answer="2"><div class="qt">Q4. DRC Monitor中的"Audit Log"（审计日志）在什么场景下最重要？</div><label><input type="radio" name="qq2d113" value="0">每天查看发票状态时</label><label><input type="radio" name="qq2d113" value="1">配置Output Type时</label><label><input type="radio" name="qq2d113" value="2">税务稽查时，需要向税务官证明某张发票的完整提交历史和税务机关响应</label><label><input type="radio" name="qq2d113" value="3">进行法定报告时</label><div class="explain">✅ 解析：Audit Log是税务稽查的关键工具：当税务官询问"这张发票什么时候提交的？税务机关是否确认接收？"时，Audit Log提供完整的不可篡改的证据链（每次提交的时间戳、税务机关响应内容）。</div></div><div class="qi" data-answer="1"><div class="qt">Q5. 为什么要设置"证书有效期60天前续签"的提醒？</div><label><input type="radio" name="qq2d114" value="0">60天是SAP系统的技术要求</label><label><input type="radio" name="qq2d114" value="1">证书申请本身需要数周时间；60天提前量确保新证书在旧证书过期前完成安装测试，避免发票因签名失败无法提交的业务中断</label><label><input type="radio" name="qq2d114" value="2">证书在最后60天内性能下降</label><label><input type="radio" name="qq2d114" value="3">税务机关要求60天前通知</label><div class="explain">✅ 解析：实际操作时序：申请新证书需要1-2周，安装和测试需要1-2周，留出缓冲还需要1-2周。60天=充足的缓冲期，确保在旧证书正式过期前，新证书已经安装、测试通过并切换到生产。临期才申请很容易导致中断。</div></div><button class="qbtn" onclick="submitQuiz('q2d11')">提交答案</button><div class="qres"></div></div>
+<div class="day-nav"><a href="day10.html">← Day 10</a><div style="flex:1"></div><a href="day12.html">Day 12 →</a></div>
+</div></div>
+<script>
+function submitQuiz(id){
+  const w=document.getElementById(id);let score=0,total=0;
+  w.querySelectorAll('.qi').forEach(function(q){
+    total++;const ans=parseInt(q.dataset.answer);
+    const sel=q.querySelector('input:checked');
+    const ex=q.querySelector('.explain');
+    q.querySelectorAll('label').forEach(function(l){l.classList.remove('correct','wrong');});
+    if(sel){const v=parseInt(sel.value);const labels=q.querySelectorAll('label');
+      if(v===ans){score++;labels[ans].classList.add('correct');}
+      else{labels[v].classList.add('wrong');labels[ans].classList.add('correct');}}
+    else{q.querySelectorAll('label')[ans].classList.add('correct');}
+    if(ex)ex.style.display='block';
+  });
+  const r=w.querySelector('.qres');
+  if(r)r.textContent='得分：'+score+'/'+total+(score===total?' 🎉 全部正确！':' — 建议复习解析后重试');
+}
+</script></body></html>
