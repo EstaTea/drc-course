@@ -97,6 +97,58 @@ table.st tr:hover td{background:var(--bg)}
   <tr><td>Statistics</td><td>发票提交成功率、错误率统计图表</td><td>每周</td></tr>
 </table>
 
+
+<div style="margin:24px 0 28px;background:var(--white);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)">
+  <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">DRC Monitor 错误处理决策流程</p>
+  <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:720px;display:block;margin:0 auto">
+    <!-- Start -->
+    <rect x="275" y="5" width="170" height="36" rx="6" fill="#1B3A6B"/>
+    <text x="360" y="20" text-anchor="middle" font-size="11" fill="#fff" font-family="Arial" font-weight="700">DRC Monitor 发现</text>
+    <text x="360" y="33" text-anchor="middle" font-size="10" fill="#A8C4E0" font-family="Arial">Error 状态发票</text>
+    <line x1="360" y1="41" x2="360" y2="60" stroke="#A8C4E0" stroke-width="1.5"/>
+
+    <!-- 判断1 -->
+    <polygon points="360,60 440,85 360,110 280,85" fill="#EBF4FF" stroke="#005EB8" stroke-width="1.5"/>
+    <text x="360" y="82" text-anchor="middle" font-size="9.5" fill="#005EB8" font-family="Arial" font-weight="700">查看错误代码</text>
+    <text x="360" y="94" text-anchor="middle" font-size="9" fill="#005EB8" font-family="Arial">错误类型？</text>
+
+    <!-- 左支：主数据 -->
+    <line x1="280" y1="85" x2="100" y2="85" stroke="#A8C4E0" stroke-width="1.5"/>
+    <line x1="100" y1="85" x2="100" y2="110" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="190" y="79" text-anchor="middle" font-size="8.5" fill="#0D1B2A" font-family="Arial">主数据缺失</text>
+    <rect x="30" y="110" width="140" height="55" rx="5" fill="#EBF4FF" stroke="#005EB8" stroke-width="1.5"/>
+    <text x="100" y="128" text-anchor="middle" font-size="9.5" fill="#005EB8" font-family="Arial" font-weight="700">MDG-BP</text>
+    <text x="100" y="141" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">发起变更CR</text>
+    <text x="100" y="154" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">补全TIN/Leitweg-ID</text>
+    <line x1="100" y1="165" x2="100" y2="183" stroke="#A8C4E0" stroke-width="1.5"/>
+    <rect x="45" y="183" width="110" height="28" rx="5" fill="#059669"/>
+    <text x="100" y="201" text-anchor="middle" font-size="10" fill="#fff" font-family="Arial" font-weight="700">重新提交</text>
+
+    <!-- 中支：格式/配置 -->
+    <line x1="360" y1="110" x2="360" y2="130" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="360" y="126" text-anchor="middle" font-size="8.5" fill="#0D1B2A" font-family="Arial">格式/配置错误</text>
+    <rect x="290" y="130" width="140" height="55" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="360" y="148" text-anchor="middle" font-size="9.5" fill="#92400e" font-family="Arial" font-weight="700">SPRO检查</text>
+    <text x="360" y="161" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">Document Type Mapping</text>
+    <text x="360" y="174" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">Output Type配置</text>
+    <line x1="360" y1="185" x2="360" y2="200" stroke="#A8C4E0" stroke-width="1.5"/>
+    <rect x="305" y="200" width="110" height="16" rx="4" fill="#059669"/>
+    <text x="360" y="212" text-anchor="middle" font-size="9" fill="#fff" font-family="Arial" font-weight="700">修复后重新提交</text>
+
+    <!-- 右支：网络 -->
+    <line x1="440" y1="85" x2="600" y2="85" stroke="#A8C4E0" stroke-width="1.5"/>
+    <line x1="600" y1="85" x2="600" y2="110" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="520" y="79" text-anchor="middle" font-size="8.5" fill="#0D1B2A" font-family="Arial">网络/接口错误</text>
+    <rect x="530" y="110" width="140" height="55" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="600" y="128" text-anchor="middle" font-size="9.5" fill="#dc2626" font-family="Arial" font-weight="700">检查BTP状态</text>
+    <text x="600" y="141" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">Integration Suite</text>
+    <text x="600" y="154" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">等待接口恢复</text>
+    <line x1="600" y1="165" x2="600" y2="183" stroke="#A8C4E0" stroke-width="1.5"/>
+    <rect x="545" y="183" width="110" height="28" rx="5" fill="#059669"/>
+    <text x="600" y="201" text-anchor="middle" font-size="10" fill="#fff" font-family="Arial" font-weight="700">批量重新提交</text>
+  </svg>
+</div>
+
 <h2 class="sec">11.2 错误分类与标准处理SOP</h2>
 <p class="b">DRC错误按根本原因分为四类，每类有标准处理流程：</p>
 <table class="st">

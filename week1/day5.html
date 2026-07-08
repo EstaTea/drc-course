@@ -95,6 +95,42 @@ table.st tr:hover td{background:var(--bg)}
 </table>
 <div class="box amber"><strong>佛照FZ40（泰国法人）：</strong>作为在泰国注册的制造型企业，FZ40已在强制e-Tax Invoice范围内。每张销售发票都必须实时或T+1提交到RD局门户，获取税务时间戳后才是有效发票。</div>
 
+
+<div style="margin:24px 0 28px;background:var(--white);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)">
+  <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">🇹🇭 泰国ETAX发票端到端提交流程</p>
+  <div style="display:flex;align-items:center;gap:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px">
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#0B2D47;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">VF01<br>SD账单</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">触发输出</div>
+    </div>
+    <div style="font-size:18px;color:var(--primary);padding:0 4px">→</div>
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#005EB8;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">BPC<br>生成XML</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">TH Country Version</div>
+    </div>
+    <div style="font-size:18px;color:var(--primary);padding:0 4px">→</div>
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#1F70C1;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">CI/BTP<br>数字签名</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">泰国CA证书</div>
+    </div>
+    <div style="font-size:18px;color:var(--primary);padding:0 4px">→</div>
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#4A6FA5;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">RD局API<br>提交</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">rd.go.th/etax</div>
+    </div>
+    <div style="font-size:18px;color:var(--primary);padding:0 4px">→</div>
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#059669;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">响应<br>时间戳</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">Acknowledged</div>
+    </div>
+    <div style="font-size:18px;color:var(--primary);padding:0 4px">→</div>
+    <div style="min-width:110px;text-align:center;padding:0 4px">
+      <div style="background:#1B3A6B;color:#fff;border-radius:6px;padding:10px 6px;font-size:10.5px;font-weight:700">DRC Monitor<br>状态更新</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:4px">可审计日志</div>
+    </div>
+  </div>
+</div>
+
 <h2 class="sec">5.2 泰国ETAX发票格式规范</h2>
 <table class="st">
   <tr><th>规范项</th><th>要求</th><th>SAP DRC处理</th></tr>

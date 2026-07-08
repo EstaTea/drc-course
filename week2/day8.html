@@ -90,6 +90,40 @@ table.st tr:hover td{background:var(--bg)}
 <strong>案例原型：</strong>综合参考真实DRC项目（含泰国制造企业ETAX实施、德国中资企业XRechnung合规案例），为学习目的适度简化。</div>
 
 <h2 class="sec">📋 客户背景：华照集团</h2>
+
+<div style="margin:24px 0 28px;background:var(--white);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)">
+  <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">华照集团 DRC 实施范围全景</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <!-- 泰国 -->
+    <div style="border:2px solid #005EB8;border-radius:8px;padding:14px">
+      <div style="font-size:13px;font-weight:800;color:#005EB8;margin-bottom:10px">🇹🇭 泰国 HLD_TH</div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <tr><td style="padding:3px 0;color:var(--text2)">📌 合规要求</td><td style="padding:3px 0;color:var(--text);font-weight:600">泰国ETAX（RD局强制）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">📄 文件类型</td><td style="padding:3px 0;color:var(--text)">Tax Invoice / Credit Note / Debit Note</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">📋 法定报告</td><td style="padding:3px 0;color:var(--text)">月度PP.30 VAT申报</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">🔑 关键字段</td><td style="padding:3px 0;color:var(--text)">13位TIN（买方+卖方）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">⚠️ 阻断项</td><td style="padding:3px 0;color:#dc2626;font-weight:700">泰国CA数字证书（立即申请！）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">🔗 CI方案</td><td style="padding:3px 0;color:var(--text)">预交付iFlow → RD局API</td></tr>
+      </table>
+    </div>
+    <!-- 德国 -->
+    <div style="border:2px solid #059669;border-radius:8px;padding:14px">
+      <div style="font-size:13px;font-weight:800;color:#059669;margin-bottom:10px">🇩🇪 德国 HLD_DE</div>
+      <table style="width:100%;font-size:11px;border-collapse:collapse">
+        <tr><td style="padding:3px 0;color:var(--text2)">📌 合规要求</td><td style="padding:3px 0;color:var(--text);font-weight:600">XRechnung（B2G强制）+ ZUGFeRD（B2B）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">📄 文件类型</td><td style="padding:3px 0;color:var(--text)">XRechnung（政府）/ ZUGFeRD（企业）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">📋 法定报告</td><td style="padding:3px 0;color:var(--text)">月度USt-VA（ELSTER提交）</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">🔑 关键字段</td><td style="padding:3px 0;color:var(--text)">Leitweg-ID（B2G）/ Peppol ID</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">📅 强制时间线</td><td style="padding:3px 0;color:#d97706;font-weight:700">2025已强制接收 / 2027强制发送</td></tr>
+        <tr><td style="padding:3px 0;color:var(--text2)">🔗 CI方案</td><td style="padding:3px 0;color:var(--text)">预交付iFlow → Peppol Access Point</td></tr>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:12px;background:#EBF4FF;border-radius:6px;padding:8px 14px;font-size:10.5px;color:var(--text2);text-align:center">
+    两国共用同一BTP租户（与CPI集成复用），由预交付iFlow包驱动，无需开发
+  </div>
+</div>
+
 <table class="st">
   <tr><th>项目信息</th><th>内容</th></tr>
   <tr><td>集团规模</td><td>年营收50亿元，国内+海外3家法人（总部+泰国+德国）</td></tr>

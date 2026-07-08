@@ -95,6 +95,48 @@ table.st tr:hover td{background:var(--bg)}
   <div class="step"><strong>Task 6</strong>编写UAT测试脚本</div>
 </div>
 
+
+<div style="margin:24px 0 28px;background:var(--white);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)">
+  <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">泰国ETAX配置完成度追踪</p>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✅</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">TH Country Version 激活</div><div style="font-size:10.5px;color:var(--muted)">SPRO → DRC → Country Settings → Thailand → Assign HLD_TH</div></div>
+      <span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">P1 完成</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✅</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">公司代码TIN配置（卖方）</div><div style="font-size:10.5px;color:var(--muted)">公司代码主数据 → Thailand Local Settings → Tax ID（13位）</div></div>
+      <span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">P1 完成</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🔄</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">客户BP TIN补全（买方，175个客户）</div><div style="font-size:10.5px;color:var(--muted)">通过MDG-BP批量CR（BPCHANGE_TAX）→ Owner审批 → 激活</div></div>
+      <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">进行中</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✅</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">发票号码范围配置（连续序列）</div><div style="font-size:10.5px;color:var(--muted)">FBN1 → TH_ETAX_2024，Year-Dependent，TH年月+6位流水</div></div>
+      <span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">P1 完成</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#d1fae5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">✅</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">Output Type ETAX_TH 配置</div><div style="font-size:10.5px;color:var(--muted)">NACE → HLD_TH + 客户国=TH + 账单类型F2/RE/L2 → ETAX_TH</div></div>
+      <span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">P1 完成</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🔴</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">泰国CA数字证书申请+安装</div><div style="font-size:10.5px;color:#dc2626;font-weight:600">⚠️ 阻断项——需立即启动，申请周期4-6周</div></div>
+      <span style="background:#fee2e2;color:#7f1d1d;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">待启动</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:28px;height:28px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">🔄</span>
+      <div style="flex:1"><div style="font-size:12px;font-weight:600;color:var(--text)">BTP iFlow 连接（RD局Sandbox测试）</div><div style="font-size:10.5px;color:var(--muted)">BTP Integration Suite → 导入SAP_DRC_TH_ETAX包 → 配置API凭据</div></div>
+      <span style="background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap">测试中</span>
+    </div>
+  </div>
+</div>
+
 <h2 class="sec">9.2 Task 1：TH Country Version激活</h2>
 <div class="box blue"><strong>SPRO配置路径：</strong><br>
 Financial Accounting → Document and Reporting Compliance → Electronic Documents → <br>

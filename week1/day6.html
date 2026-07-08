@@ -95,6 +95,49 @@ table.st tr:hover td{background:var(--bg)}
 </table>
 <div class="box amber"><strong>佛照FZ33（德国公司）：</strong>作为在德国注册的法人，FZ33已在2025年1月起的"必须能接收"要求范围内。如果FZ33有B2G业务（向德国联邦/州政府采购的合同），XRechnung已属强制。2027-2028年的B2B发送要求也需要提前规划。</div>
 
+
+<div style="margin:24px 0 28px;background:var(--white);border-radius:var(--r);padding:20px 24px;box-shadow:var(--shadow)">
+  <p style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">🇩🇪 德国发票格式选择决策树</p>
+  <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:680px;display:block;margin:0 auto">
+    <!-- FZ33 输出 -->
+    <rect x="260" y="5" width="160" height="38" rx="6" fill="#1B3A6B"/>
+    <text x="340" y="20" text-anchor="middle" font-size="11" fill="#fff" font-family="Arial" font-weight="700">FZ33 开具发票</text>
+    <text x="340" y="34" text-anchor="middle" font-size="9.5" fill="#A8C4E0" font-family="Arial">Output Determination</text>
+
+    <!-- 连接线 -->
+    <line x1="340" y1="43" x2="340" y2="65" stroke="#A8C4E0" stroke-width="2"/>
+    <!-- 菱形 判断 -->
+    <polygon points="340,65 410,95 340,125 270,95" fill="#EBF4FF" stroke="#005EB8" stroke-width="2"/>
+    <text x="340" y="91" text-anchor="middle" font-size="9" fill="#005EB8" font-family="Arial" font-weight="700">客户类型判断</text>
+    <text x="340" y="103" text-anchor="middle" font-size="9" fill="#005EB8" font-family="Arial">(BP分类)</text>
+
+    <!-- 左支：政府 -->
+    <line x1="270" y1="95" x2="120" y2="95" stroke="#A8C4E0" stroke-width="1.5"/>
+    <line x1="120" y1="95" x2="120" y2="120" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="195" y="88" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">政府机构</text>
+    <rect x="50" y="120" width="140" height="50" rx="6" fill="#005EB8"/>
+    <text x="120" y="140" text-anchor="middle" font-size="11" fill="#fff" font-family="Arial" font-weight="700">XRechnung</text>
+    <text x="120" y="153" text-anchor="middle" font-size="9" fill="#D0E4F7" font-family="Arial">纯XML + Leitweg-ID</text>
+    <text x="120" y="163" text-anchor="middle" font-size="9" fill="#D0E4F7" font-family="Arial">通过Peppol/OZG-RE</text>
+
+    <!-- 中支：企业有Peppol -->
+    <line x1="410" y1="95" x2="560" y2="95" stroke="#A8C4E0" stroke-width="1.5"/>
+    <line x1="560" y1="95" x2="560" y2="120" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="485" y="88" text-anchor="middle" font-size="9" fill="#0D1B2A" font-family="Arial">企业客户</text>
+    <rect x="490" y="120" width="140" height="50" rx="6" fill="#1F70C1"/>
+    <text x="560" y="140" text-anchor="middle" font-size="11" fill="#fff" font-family="Arial" font-weight="700">ZUGFeRD</text>
+    <text x="560" y="153" text-anchor="middle" font-size="9" fill="#D0E4F7" font-family="Arial">PDF/A-3 + 内嵌XML</text>
+    <text x="560" y="163" text-anchor="middle" font-size="9" fill="#D0E4F7" font-family="Arial">Peppol或邮件发送</text>
+
+    <!-- 下连：非EU -->
+    <line x1="340" y1="125" x2="340" y2="148" stroke="#A8C4E0" stroke-width="1.5"/>
+    <text x="340" y="145" text-anchor="middle" font-size="8.5" fill="#0D1B2A" font-family="Arial">非EU客户</text>
+    <rect x="270" y="150" width="140" height="40" rx="6" fill="#4A6FA5"/>
+    <text x="340" y="167" text-anchor="middle" font-size="10.5" fill="#fff" font-family="Arial" font-weight="700">标准PDF发票</text>
+    <text x="340" y="180" text-anchor="middle" font-size="9" fill="#D0E4F7" font-family="Arial">邮件或打印</text>
+  </svg>
+</div>
+
 <h2 class="sec">6.2 XRechnung vs ZUGFeRD：两种格式的区别</h2>
 <table class="st">
   <tr><th>格式</th><th>XRechnung</th><th>ZUGFeRD</th></tr>
